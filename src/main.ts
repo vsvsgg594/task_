@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import { createServer } from "http";
 import { AppDataSource } from "./db/db.source";
 import routes from "./router";
+import cors from "cors";
 
 
 
@@ -11,6 +12,7 @@ dotenv.config();
 
 const app=express();
 const server= createServer(app);
+app.use(cors({origin:"*"}))
 
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));

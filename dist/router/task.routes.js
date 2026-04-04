@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const task_controller_1 = require("../controller/task.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const taskController = new task_controller_1.TaskController();
+const router = (0, express_1.Router)();
+router.post("/", auth_middleware_1.authMiddleware, taskController.createTask);
+router.get("/", auth_middleware_1.authMiddleware, taskController.getTask);
+router.delete("/:taskId/toggle", auth_middleware_1.authMiddleware, taskController.deleteTask);
+router.put("/:taskId/toggle", auth_middleware_1.authMiddleware, taskController.updateTask);
+exports.default = router;

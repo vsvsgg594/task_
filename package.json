@@ -8,7 +8,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start-server": "nodemon --exec ts-node src/main.ts"
+    "start-server": "nodemon --exec ts-node src/main.ts",
+    "create-admin": "ts-node src/admin.ts"
+
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -24,6 +26,7 @@
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "ts-node-dev": "^2.0.0",

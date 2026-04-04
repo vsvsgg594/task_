@@ -88,4 +88,26 @@ export class TaskController {
 
     }
   }
+  getAllTask = async (req: Request, res: Response) => {
+  try {
+    const userId = req.params.userId as string;
+
+    if (!userId) {
+      return res.status(401).json({ message: "Invalid userId" });
+    }
+
+    const tasks = await this.taskService.getAllTask(userId);
+
+    return res.status(200).json({
+      message: "Tasks fetched successfully",
+      data: tasks,
+    });
+
+  } catch (error: any) {
+    return res.status(500).json({
+      message: error.message || "Something went wrong",
+    });
+  }
+};
+  
 }

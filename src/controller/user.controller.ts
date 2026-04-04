@@ -26,7 +26,7 @@ export class UserController {
   loginUser=async(req:Request,res:Response)=>{
     try{
       const user=await this.userService.loginUser(req.body);
-      return res.status(200).json({message:user.message,data:user.data,accesstoken:user.access_token})
+      return res.status(200).json({message:user.message,data:user.data})
 
     }catch(error:any){
       return res.status(error.status || 500).json({
@@ -46,6 +46,9 @@ export class UserController {
       });
 
     }
+  }
+  getAllUser=async(req:Request,res:Response)=>{
+   return this.userService.getAllUser()
   }
   regenerateAccessToken=async(req:Request,res:Response)=>{
     try

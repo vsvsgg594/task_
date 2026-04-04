@@ -64,20 +64,37 @@ export class UserService {
         name: exitsUser.name,
         role: exitsUser.role,
       };
+      const accesstoken = generateAccessToken(paylaod);
       const userData={
         id:exitsUser.id,
         name:exitsUser.name,
         email:exitsUser.email,
+        role:exitsUser.role,
+        accesstoken:accesstoken,
+        
       }
-      const accesstoken = generateAccessToken(paylaod);
+    
       return {
-        access_token: accesstoken,
         message: "Login successfully",
         data:userData,
       };
     } catch (error: any) {
       console.log("error", error);
       throw error;
+    }
+  }
+  getAllUser=async()=>{
+    try{
+      const users=await userRepository.find();
+      if(users.length<0){
+        throw {
+          status:404,
+          message:"User not found"
+        }
+      }
+
+    }catch(error){
+
     }
   }
   async logout(userId: string) {
@@ -135,4 +152,5 @@ async refreshToken(token: string) {
     accessToken: newAccessToken,
   };
 }
+  
 }

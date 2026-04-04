@@ -168,4 +168,14 @@ export class TaskService {
       };
     }
   };
+  getAllTask=async(userId:string)=>{
+    const users=await userRepository.findOne({where:{id:userId}});
+    if(!users)
+    {
+      throw{status:404,message:"User not found"};
+    }
+    const task= await taskRepository.find();
+    return task;
+
+  }
 }
